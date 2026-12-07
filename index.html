@@ -131,6 +131,8 @@
     }
     .certificate .cert-details { font-family: Arial, sans-serif; font-size: 0.95em; margin-top: 16px; }
     .certificate .cert-date { font-family: Arial, sans-serif; font-size: 0.85em; color: #666; margin-top: 24px; }
+    #downloadBtn { display: none; }
+    #downloadBtn.show { display: inline-block; }
     footer {
       text-align: center;
       font-size: 0.8em;
@@ -138,9 +140,17 @@
       padding: 30px;
     }
     @media print {
-      body { background: #ffffff; color: #000; }
-      section, .details-box, .resources, footer, .btn, .question-box { display: none !important; }
-      .certificate { display: block !important; }
+      body { background: #ffffff; color: #000; margin: 0; }
+      body * { visibility: hidden; }
+      #certificate, #certificate * { visibility: visible; }
+      #certificate {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        margin: 0;
+        box-sizing: border-box;
+      }
     }
   </style>
 </head>
@@ -207,114 +217,4 @@
     <div class="question-box">
       <p>Question: Kavin says, "I'm scared I can't stop. Please don't tell anyone." What should Arjun do?</p>
       <button class="choice" data-correct="false" data-feedback="Keeping this secret can leave your friend without the help they need. Real friends bring in people who can help.">Promise to keep it secret.</button>
-      <button class="choice" data-correct="true" data-feedback="Telling Kavin he needs help, and that a counselor can make a plan with him, is the safest and most caring response.">Tell Kavin he needs help, and that a counselor can make a plan with him.</button>
-      <div class="feedback"></div>
-    </div>
-  </section>
-
-  <section id="scene4">
-    <h2>Chapter 4: Getting Help</h2>
-    <p>Kavin starts talking with Dr. Sundaram and a doctor who specializes in substance use. It isn't a quick fix. There are hard days, and there are better ones.</p>
-    <p>The story doesn't end with one brave moment. It ends with the people around him choosing to stay involved.</p>
-    <div class="question-box">
-      <p>Question: Who in your life could you talk to if you were worried about yourself or someone else?</p>
-      <button class="choice" data-correct="true" data-feedback="Trusted people, such as a parent, teacher, counselor, doctor, or friend, can help. Write their names down today so you remember who to call.">Name a few people I could talk to.</button>
-      <button class="choice" data-correct="false" data-feedback="Keeping worries to yourself makes them harder to carry. Talking to someone you trust is the safer step.">Handle it alone and hope it gets better.</button>
-      <div class="feedback"></div>
-    </div>
-  </section>
-
-  <section id="resources">
-    <h2>You Don't Have to Handle This Alone</h2>
-    <div class="resources">
-      <p><strong>Warning signs to watch for:</strong> sudden mood changes, missing school or work, losing interest in friends and hobbies, new money problems, secrecy, and changes in sleep or appetite.</p>
-      <p><strong>US SAMHSA National Helpline:</strong> 1-800-662-4357 (free, confidential, 24/7).</p>
-      <p><strong>Emergency:</strong> If someone is unresponsive or having trouble breathing, call your local emergency number right away.</p>
-      <p>If you're outside the US, tell your school counselor, doctor, or local health service. They can point you to the right support.</p>
-    </div>
-    <button class="btn" id="certBtn">Get my certificate</button>
-    <p class="certificate-note" id="certNote">Answer every question above to unlock your certificate.</p>
-  </section>
-
-  <section id="certSection">
-    <div class="certificate" id="certificate">
-      <h2>Certificate of Completion</h2>
-      <p>This certifies that</p>
-      <div class="cert-name" id="certName"></div>
-      <p>has successfully completed the <strong>Drug Awareness Program</strong>, "The Choice."</p>
-      <div class="cert-details">
-        <p><strong>Class:</strong> <span id="certClass"></span> &nbsp;|&nbsp; <strong>Section:</strong> <span id="certSection2"></span></p>
-        <p><strong>School:</strong> <span id="certSchool"></span></p>
-        <p><strong>Roll No.:</strong> <span id="certRoll"></span></p>
-      </div>
-      <p class="cert-date" id="certDate"></p>
-    </div>
-    <p class="certificate-note" style="text-align:center; font-family: Arial, sans-serif;">Tip: use your browser's Print option to save or print the certificate.</p>
-  </section>
-
-  <footer>
-    This story is for awareness and education. It is not medical advice.
-  </footer>
-
-  <script>
-    const answered = new Set();
-    const questionBoxes = document.querySelectorAll(".question-box");
-    const totalQuestions = questionBoxes.length;
-
-    questionBoxes.forEach((box, qIndex) => {
-      const buttons = box.querySelectorAll(".choice");
-      const feedback = box.querySelector(".feedback");
-
-      buttons.forEach((button) => {
-        button.addEventListener("click", () => {
-          if (answered.has(qIndex)) return;
-          answered.add(qIndex);
-
-          const isCorrect = button.dataset.correct === "true";
-          buttons.forEach((b) => {
-            b.disabled = true;
-            if (b.dataset.correct === "true") b.classList.add("correct");
-          });
-          if (!isCorrect) button.classList.add("wrong");
-
-          feedback.textContent = (isCorrect ? "Correct! " : "Wrong answer. ") + button.dataset.feedback;
-          feedback.className = "feedback show " + (isCorrect ? "correct" : "wrong");
-
-          if (answered.size === totalQuestions) {
-            document.getElementById("certNote").textContent = "All questions answered. Your certificate is ready.";
-          }
-        });
-      });
-    });
-
-    document.getElementById("certBtn").addEventListener("click", () => {
-      const name = document.getElementById("stName").value.trim();
-      const cls = document.getElementById("stClass").value.trim();
-      const sec = document.getElementById("stSection").value.trim();
-      const school = document.getElementById("stSchool").value.trim();
-      const roll = document.getElementById("stRoll").value.trim();
-
-      if (!name || !cls || !sec || !school || !roll) {
-        alert("Please fill in your name, class, section, school, and roll number at the top of the page first.");
-        document.getElementById("student").scrollIntoView({ behavior: "smooth" });
-        return;
-      }
-      if (answered.size < totalQuestions) {
-        document.getElementById("certNote").textContent = "Please answer every question first. You have answered " + answered.size + " of " + totalQuestions + ".";
-        return;
-      }
-
-      document.getElementById("certName").textContent = name;
-      document.getElementById("certClass").textContent = cls;
-      document.getElementById("certSection2").textContent = sec;
-      document.getElementById("certSchool").textContent = school;
-      document.getElementById("certRoll").textContent = roll;
-      document.getElementById("certDate").textContent = "Date: " + new Date().toLocaleDateString();
-
-      document.getElementById("certificate").classList.add("show");
-      document.getElementById("certSection").scrollIntoView({ behavior: "smooth" });
-    });
-  </script>
-
-</body>
-  </html>
+      <button class="choice" data-correct="true" data-feedback="Telling Kavin he needs help, and that a counselor can make a plan with him, is the safest and most caring response.">Tell Kavin he needs help, and that
