@@ -15,8 +15,8 @@
     section {
       max-width: 680px;
       margin: 0 auto;
-      padding: 60px 24px;
-      min-height: 60vh;
+      padding: 50px 24px;
+      min-height: 40vh;
       opacity: 0;
       transform: translateY(30px);
       transition: opacity 0.8s ease, transform 0.8s ease;
@@ -26,9 +26,9 @@
     h2 { color: #ffd27a; margin-top: 0; }
     .dialogue { font-style: italic; color: #bfe3ff; }
     .scene-note { color: #9a9aa8; font-size: 0.9em; }
-    .start-btn, .cta {
+    .btn {
       display: inline-block;
-      margin-top: 24px;
+      margin-top: 20px;
       padding: 14px 28px;
       background: #ffd27a;
       color: #1b1b22;
@@ -38,6 +38,31 @@
       font-weight: bold;
       border: none;
       cursor: pointer;
+      font-size: 1em;
+    }
+    .btn:disabled { background: #555; color: #999; cursor: not-allowed; }
+    .details-box {
+      background: #26262f;
+      border-radius: 10px;
+      padding: 24px;
+      font-family: Arial, sans-serif;
+    }
+    .details-box label {
+      display: block;
+      margin-top: 14px;
+      font-size: 0.95em;
+      color: #ffd27a;
+    }
+    .details-box input {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 10px;
+      margin-top: 6px;
+      border-radius: 6px;
+      border: 1px solid #3a3a48;
+      background: #1b1b22;
+      color: #eeeeee;
+      font-size: 1em;
     }
     .question-box {
       background: #26262f;
@@ -56,21 +81,25 @@
       padding: 12px 16px;
       background: #1b1b22;
       color: #eeeeee;
-      border: 1px solid #3a3a48;
+      border: 2px solid #3a3a48;
       border-radius: 8px;
       font-size: 1em;
       cursor: pointer;
     }
+    .choice:disabled { cursor: default; }
+    .choice.correct { background: #1e7a3a; border-color: #2fbf5b; color: #ffffff; }
+    .choice.wrong { background: #8a1f1f; border-color: #e05555; color: #ffffff; }
     .feedback {
       display: none;
-      margin-top: 10px;
-      padding: 12px 16px;
-      background: #303040;
+      margin-top: 12px;
+      padding: 14px 16px;
       border-radius: 8px;
-      color: #cfe9ff;
       font-size: 0.95em;
+      line-height: 1.5;
     }
     .feedback.show { display: block; }
+    .feedback.correct { background: #15452a; color: #c9f5d6; border: 1px solid #2fbf5b; }
+    .feedback.wrong { background: #4a1616; color: #ffd6d6; border: 1px solid #e05555; }
     .resources {
       background: #26262f;
       border-radius: 10px;
@@ -78,20 +107,72 @@
       font-family: Arial, sans-serif;
     }
     .resources a { color: #ffd27a; }
+    .certificate-note {
+      font-family: Arial, sans-serif;
+      font-size: 0.9em;
+      color: #9a9aa8;
+      margin-top: 10px;
+    }
+    .certificate {
+      display: none;
+      background: #fffdf5;
+      color: #222;
+      border: 8px double #b8860b;
+      border-radius: 6px;
+      padding: 40px 30px;
+      text-align: center;
+      font-family: Georgia, serif;
+      margin-top: 24px;
+    }
+    .certificate.show { display: block; }
+    .certificate h2 { color: #8a6100; font-size: 1.8em; margin: 0 0 6px; }
+    .certificate .cert-name {
+      font-size: 1.6em;
+      font-weight: bold;
+      color: #222;
+      border-bottom: 2px solid #b8860b;
+      display: inline-block;
+      padding: 0 20px 4px;
+      margin: 12px 0;
+    }
+    .certificate .cert-details { font-family: Arial, sans-serif; font-size: 0.95em; margin-top: 16px; }
+    .certificate .cert-date { font-family: Arial, sans-serif; font-size: 0.85em; color: #666; margin-top: 24px; }
     footer {
       text-align: center;
       font-size: 0.8em;
       color: #777;
       padding: 30px;
     }
+    @media print {
+      body { background: #ffffff; color: #000; }
+      section, .details-box, .resources, footer, .btn, .question-box { display: none !important; }
+      .certificate { display: block !important; border: 8px double #b8860b; }
+    }
   </style>
 </head>
 <body>
 
-  <section id="opening" class="visible">
+  <section id="student" class="visible">
     <h1>The Choice</h1>
-    <p>Every story starts with a moment that seems small.</p>
-    <a href="#scene1" class="start-btn">Begin the story</a>
+    <p>Before you begin, please enter your details. They will appear on your certificate at the end.</p>
+    <div class="details-box">
+      <label for="stName">Full name</label>
+      <input id="stName" type="text" placeholder="Your name">
+      <label for="stClass">Class</label>
+      <input id="stClass" type="text" placeholder="e.g. 10">
+      <label for="stSection">Section</label>
+      <input id="stSection" type="text" placeholder="e.g. B">
+      <label for="stSchool">School</label>
+      <input id="stSchool" type="text" placeholder="Your school name">
+      <label for="stRoll">Roll number</label>
+      <input id="stRoll" type="text" placeholder="Your roll number">
+    </div>
+    <a href="#opening" class="btn" id="startBtn">Begin the story</a>
+  </section>
+
+  <section id="opening">
+    <h2>Every story starts with a moment that seems small.</h2>
+    <p>Read each chapter, then answer the question at the end. Your answer will show whether it is a safe choice, and why.</p>
   </section>
 
   <section id="scene1">
@@ -102,9 +183,9 @@
     <p class="scene-note">Arjun says no. He doesn't feel brave about it, but he means it.</p>
     <div class="question-box">
       <p>Question: Kavin says, "Relax, it's nothing. Everyone does it." What would you say to a friend in that moment?</p>
-      <button class="choice" data-feedback="Saying no can be simple. You don't need a speech.">"No thanks, I'm good."</button>
-      <button class="choice" data-feedback="Asking questions gives you time to think before you decide.">"What's in it for you?"</button>
-      <button class="choice" data-feedback="Peer pressure works best when we feel we have to decide right away.">"Okay, just this once."</button>
+      <button class="choice" data-correct="true" data-feedback="Correct. A clear, simple no is a strong and safe choice. You don't need a long speech to say it.">"No thanks, I'm good."</button>
+      <button class="choice" data-correct="false" data-feedback="Not the best choice. Asking questions can keep the door open to pressure. A clear no ends the discussion safely.">"What's in it for you?"</button>
+      <button class="choice" data-correct="false" data-feedback="Not safe. Trying it 'just this once' can lead to more use. Pressure works best when we feel we must decide right away.">"Okay, just this once."</button>
       <div class="feedback"></div>
     </div>
   </section>
@@ -116,9 +197,9 @@
     <p class="dialogue">"I just don't know who he is anymore," she tells Arjun.</p>
     <div class="question-box">
       <p>Question: Arjun notices Kavin is tired, angry, and short of money. What's the first thing you'd do?</p>
-      <button class="choice" data-feedback="Waiting alone usually makes things harder, even when you hope it will pass.">Ignore it and hope it passes.</button>
-      <button class="choice" data-feedback="Asking kindly, without judging, opens the door to honest talk.">Ask how he's doing, without judging.</button>
-      <button class="choice" data-feedback="Telling a trusted adult is a strong step when a friend's health or safety is at risk.">Tell a trusted adult.</button>
+      <button class="choice" data-correct="false" data-feedback="Not the best choice. Waiting alone usually makes things harder, and a friend who is struggling needs support sooner.">Ignore it and hope it passes.</button>
+      <button class="choice" data-correct="true" data-feedback="Correct. Asking kindly and without judging opens the door to honest talk, and it shows your friend that you care.">Ask how he's doing, without judging.</button>
+      <button class="choice" data-correct="true" data-feedback="Correct. Telling a trusted adult is a strong step when a friend's health or safety may be at risk.">Tell a trusted adult.</button>
       <div class="feedback"></div>
     </div>
   </section>
@@ -131,8 +212,8 @@
     <p>At home, Selvi Kannan, Arjun's mother, a nurse, notices the change in her son too. She listens instead of judging, and that makes all the difference.</p>
     <div class="question-box">
       <p>Question: Kavin says, "I'm scared I can't stop. Please don't tell anyone." What should Arjun do?</p>
-      <button class="choice" data-feedback="Keeping this secret can leave your friend without the help they need.">Promise to keep it secret.</button>
-      <button class="choice" data-feedback="Real friends bring in people who can help. A counselor can make a plan with him.">Tell Kavin he needs help, and that a counselor can make a plan with him.</button>
+      <button class="choice" data-correct="false" data-feedback="Not safe. Keeping this secret can leave your friend without the help they need. Real friends bring in people who can help.">Promise to keep it secret.</button>
+      <button class="choice" data-correct="true" data-feedback="Correct. Telling Kavin he needs help, and that a counselor can make a plan with him, is the safest and most caring response.">Tell Kavin he needs help, and that a counselor can make a plan with him.</button>
       <div class="feedback"></div>
     </div>
   </section>
@@ -143,7 +224,8 @@
     <p>The story doesn't end with one brave moment. It ends with the people around him choosing to stay involved.</p>
     <div class="question-box">
       <p>Question: Who in your life could you talk to if you were worried about yourself or someone else?</p>
-      <button class="choice" data-feedback="Think of a parent, teacher, counselor, doctor, or a friend you trust. Write their names down today.">Name a few people I could talk to.</button>
+      <button class="choice" data-correct="true" data-feedback="Correct. Trusted people, such as a parent, teacher, counselor, doctor, or friend, can help. Write their names down today so you remember who to call.">Name a few people I could talk to.</button>
+      <button class="choice" data-correct="false" data-feedback="Not the best answer. Keeping worries to yourself makes them harder to carry. Talking to someone you trust is the safer step.">Handle it alone and hope it gets better.</button>
       <div class="feedback"></div>
     </div>
   </section>
@@ -156,31 +238,5 @@
       <p><strong>Emergency:</strong> If someone is unresponsive or having trouble breathing, call your local emergency number right away.</p>
       <p>If you're outside the US, tell your school counselor, doctor, or local health service. They can point you to the right support.</p>
     </div>
-    <a href="#opening" class="cta">Read it again</a>
-  </section>
-
-  <footer>
-    This story is for awareness and education. It is not medical advice.
-  </footer>
-
-  <script>
-    const sections = document.querySelectorAll("section");
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) entry.target.classList.add("visible");
-      });
-    }, { threshold: 0.2 });
-    sections.forEach((section) => observer.observe(section));
-
-    document.querySelectorAll(".choice").forEach((button) => {
-      button.addEventListener("click", () => {
-        const box = button.closest(".question-box");
-        const feedback = box.querySelector(".feedback");
-        feedback.textContent = button.dataset.feedback;
-        feedback.classList.add("show");
-      });
-    });
-  </script>
-
-</body>
-                                                                                                                                          </html>
+    <button class="btn" id="certBtn">Get my certificate</button>
+    <p class="certificate-note" id="certNo
