@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Choice: A Story About Drug Awareness</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      background: #1b1b22;
+      color: #eeeeee;
+      line-height: 1.7;
+    }
+    section {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 60px 24px;
+      min-height: 60vh;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    h1 { font-size: 2.2em; text-align: center; color: #ffd27a; }
+    h2 { color: #ffd27a; margin-top: 0; }
+    .dialogue { font-style: italic; color: #bfe3ff; }
+    .scene-note { color: #9a9aa8; font-size: 0.9em; }
+    .start-btn, .cta {
+      display: inline-block;
+      margin-top: 24px;
+      padding: 14px 28px;
+      background: #ffd27a;
+      color: #1b1b22;
+      text-decoration: none;
+      border-radius: 8px;
+      font-family: Arial, sans-serif;
+      font-weight: bold;
+      border: none;
+      cursor: pointer;
+    }
+    .resources {
+      background: #26262f;
+      border-radius: 10px;
+      padding: 24px;
+      font-family: Arial, sans-serif;
+    }
+    .resources a { color: #ffd27a; }
+    footer {
+      text-align: center;
+      font-size: 0.8em;
+      color: #777;
+      padding: 30px;
+    }
+  </style>
+</head>
+<body>
+
+  <section id="opening" class="visible">
+    <h1>The Choice</h1>
+    <p>Every story starts with a moment that seems small.</p>
+    <a href="#scene1" class="start-btn">Begin the story</a>
+  </section>
+
+  <section id="scene1">
+    <h2>Chapter 1: The Party</h2>
+    <p>It's a Friday night in Chennai. Arjun Selvam is at a friend's house, laughing at a cricket replay on the TV.</p>
+    <p>Kavin Raj walks in with a new group of older friends. He seems happy, a little too happy.</p>
+    <p class="dialogue">"Relax, it's nothing. Everyone does it. Just try it once."</p>
+    <p class="scene-note">Arjun says no. He doesn't feel brave about it, but he means it.</p>
+  </section>
+
+  <section id="scene2">
+    <h2>Chapter 2: The Changes</h2>
+    <p>Over the next few months, Kavin starts missing practice. He's tired all the time, quick to anger, and always needs money.</p>
+    <p>Priya Lakshmi, who works at the bookstore after school, notices the same pattern in her own circle of friends.</p>
+    <p class="dialogue">"I just don't know who he is anymore," she tells Arjun.</p>
+  </section>
+
+  <section id="scene3">
+    <h2>Chapter 3: The Turning Point</h2>
+    <p>Arjun sits with Kavin on the school steps and finally asks him directly how he's really doing.</p>
+    <p class="dialogue">"I'm scared I can't stop. Please don't tell anyone."</p>
+    <p>Arjun doesn't have all the answers, but he knows he shouldn't carry this alone. He takes Kavin to see Dr. Meenakshi Sundaram, the school counselor.</p>
+    <p>At home, Selvi Kannan, Arjun's mother, a nurse, notices the change in her son too. She listens instead of judging, and that makes all the difference.</p>
+  </section>
+
+  <section id="scene4">
+    <h2>Chapter 4: Getting Help</h2>
+    <p>Kavin starts talking with Dr. Sundaram and a doctor who specializes in substance use. It isn't a quick fix. There are hard days, and there are better ones.</p>
+    <p>The story doesn't end with one brave moment. It ends with the people around him choosing to stay involved.</p>
+  </section>
+
+  <section id="resources">
+    <h2>You Don't Have to Handle This Alone</h2>
+    <div class="resources">
+      <p><strong>Warning signs to watch for:</strong> sudden mood changes, missing school or work, losing interest in friends and hobbies, new money problems, secrecy, and changes in sleep or appetite.</p>
+      <p><strong>US SAMHSA National Helpline:</strong> 1-800-662-4357 (free, confidential, 24/7).</p>
+      <p><strong>Emergency:</strong> If someone is unresponsive or having trouble breathing, call your local emergency number right away.</p>
+      <p>If you're outside the US, tell your school counselor, doctor, or local health service. They can point you to the right support.</p>
+    </div>
+    <a href="#opening" class="cta">Read it again</a>
+  </section>
+
+  <footer>
+    This story is for awareness and education. It is not medical advice.
+  </footer>
+
+  <script>
+    const sections = document.querySelectorAll("section");
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+        }
+      });
+    }, { threshold: 0.2 });
+    sections.forEach((section) => observer.observe(section));
+  </script>
+
+</body>
+      </html>
