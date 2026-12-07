@@ -21,10 +21,7 @@
       transform: translateY(30px);
       transition: opacity 0.8s ease, transform 0.8s ease;
     }
-    section.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
+    section.visible { opacity: 1; transform: translateY(0); }
     h1 { font-size: 2.2em; text-align: center; color: #ffd27a; }
     h2 { color: #ffd27a; margin-top: 0; }
     .dialogue { font-style: italic; color: #bfe3ff; }
@@ -42,6 +39,38 @@
       border: none;
       cursor: pointer;
     }
+    .question-box {
+      background: #26262f;
+      border-left: 4px solid #ffd27a;
+      border-radius: 10px;
+      padding: 20px;
+      margin-top: 32px;
+      font-family: Arial, sans-serif;
+    }
+    .question-box p { margin: 0 0 14px; font-weight: bold; color: #ffd27a; }
+    .choice {
+      display: block;
+      width: 100%;
+      text-align: left;
+      margin: 8px 0;
+      padding: 12px 16px;
+      background: #1b1b22;
+      color: #eeeeee;
+      border: 1px solid #3a3a48;
+      border-radius: 8px;
+      font-size: 1em;
+      cursor: pointer;
+    }
+    .feedback {
+      display: none;
+      margin-top: 10px;
+      padding: 12px 16px;
+      background: #303040;
+      border-radius: 8px;
+      color: #cfe9ff;
+      font-size: 0.95em;
+    }
+    .feedback.show { display: block; }
     .resources {
       background: #26262f;
       border-radius: 10px;
@@ -71,6 +100,13 @@
     <p>Kavin Raj walks in with a new group of older friends. He seems happy, a little too happy.</p>
     <p class="dialogue">"Relax, it's nothing. Everyone does it. Just try it once."</p>
     <p class="scene-note">Arjun says no. He doesn't feel brave about it, but he means it.</p>
+    <div class="question-box">
+      <p>Question: Kavin says, "Relax, it's nothing. Everyone does it." What would you say to a friend in that moment?</p>
+      <button class="choice" data-feedback="Saying no can be simple. You don't need a speech.">"No thanks, I'm good."</button>
+      <button class="choice" data-feedback="Asking questions gives you time to think before you decide.">"What's in it for you?"</button>
+      <button class="choice" data-feedback="Peer pressure works best when we feel we have to decide right away.">"Okay, just this once."</button>
+      <div class="feedback"></div>
+    </div>
   </section>
 
   <section id="scene2">
@@ -78,6 +114,13 @@
     <p>Over the next few months, Kavin starts missing practice. He's tired all the time, quick to anger, and always needs money.</p>
     <p>Priya Lakshmi, who works at the bookstore after school, notices the same pattern in her own circle of friends.</p>
     <p class="dialogue">"I just don't know who he is anymore," she tells Arjun.</p>
+    <div class="question-box">
+      <p>Question: Arjun notices Kavin is tired, angry, and short of money. What's the first thing you'd do?</p>
+      <button class="choice" data-feedback="Waiting alone usually makes things harder, even when you hope it will pass.">Ignore it and hope it passes.</button>
+      <button class="choice" data-feedback="Asking kindly, without judging, opens the door to honest talk.">Ask how he's doing, without judging.</button>
+      <button class="choice" data-feedback="Telling a trusted adult is a strong step when a friend's health or safety is at risk.">Tell a trusted adult.</button>
+      <div class="feedback"></div>
+    </div>
   </section>
 
   <section id="scene3">
@@ -86,12 +129,23 @@
     <p class="dialogue">"I'm scared I can't stop. Please don't tell anyone."</p>
     <p>Arjun doesn't have all the answers, but he knows he shouldn't carry this alone. He takes Kavin to see Dr. Meenakshi Sundaram, the school counselor.</p>
     <p>At home, Selvi Kannan, Arjun's mother, a nurse, notices the change in her son too. She listens instead of judging, and that makes all the difference.</p>
+    <div class="question-box">
+      <p>Question: Kavin says, "I'm scared I can't stop. Please don't tell anyone." What should Arjun do?</p>
+      <button class="choice" data-feedback="Keeping this secret can leave your friend without the help they need.">Promise to keep it secret.</button>
+      <button class="choice" data-feedback="Real friends bring in people who can help. A counselor can make a plan with him.">Tell Kavin he needs help, and that a counselor can make a plan with him.</button>
+      <div class="feedback"></div>
+    </div>
   </section>
 
   <section id="scene4">
     <h2>Chapter 4: Getting Help</h2>
     <p>Kavin starts talking with Dr. Sundaram and a doctor who specializes in substance use. It isn't a quick fix. There are hard days, and there are better ones.</p>
     <p>The story doesn't end with one brave moment. It ends with the people around him choosing to stay involved.</p>
+    <div class="question-box">
+      <p>Question: Who in your life could you talk to if you were worried about yourself or someone else?</p>
+      <button class="choice" data-feedback="Think of a parent, teacher, counselor, doctor, or a friend you trust. Write their names down today.">Name a few people I could talk to.</button>
+      <div class="feedback"></div>
+    </div>
   </section>
 
   <section id="resources">
@@ -113,13 +167,20 @@
     const sections = document.querySelectorAll("section");
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("visible");
-        }
+        if (entry.isIntersecting) entry.target.classList.add("visible");
       });
     }, { threshold: 0.2 });
     sections.forEach((section) => observer.observe(section));
+
+    document.querySelectorAll(".choice").forEach((button) => {
+      button.addEventListener("click", () => {
+        const box = button.closest(".question-box");
+        const feedback = box.querySelector(".feedback");
+        feedback.textContent = button.dataset.feedback;
+        feedback.classList.add("show");
+      });
+    });
   </script>
 
 </body>
-      </html>
+                                                                                                                                          </html>
